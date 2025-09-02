@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Flask Weather</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+  <img src="{{ url_for('static', filename='weather.png') }}" alt="App Logo">
+</div>
+<h1>Flask Weather</h1>
+    {% block content %}{% endblock %}
+    <footer>
+      <small>Built with Flask • Data: Open-Meteo</small>
+    </footer>
+  </div>
+</body>
+</html>

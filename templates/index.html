@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="POST" class="search">
+  <input type="text" name="city" placeholder="Enter city (e.g., Surat)" required>
+  <button type="submit">Get Weather</button>
+</form>
+
+{% if error %}
+  <div class="error">{{ error }}</div>
+{% endif %}
+
+{% if weather and place %}
+  <div class="card">
+    <h2>{{ place.name }}{% if place.admin1 %}, {{ place.admin1 }}{% endif %}{% if place.country %}, {{ place.country }}{% endif %}</h2>
+    <p><strong>{{ weather.desc }}</strong></p>
+    <ul class="stats">
+      <li>Temp: {{ weather.temp }} °C</li>
+      <li>Feels like: {{ weather.feels_like }} °C</li>
+      <li>Humidity: {{ weather.humidity }}%</li>
+      <li>Wind: {{ weather.wind }} km/h</li>
+    </ul>
+    <small>Updated: {{ weather.time }}</small>
+  </div>
+{% endif %}
+{% endblock %}
